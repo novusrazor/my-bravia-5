@@ -1,0 +1,50 @@
+# Sony BRAVIA 5 (K-55XR55BP) - conservative debloat list
+# Made for CleanYourTV (github.com/Gathin23/cleanyourtv) tools/disable.sh and tools/restore.sh
+#
+# Goal: tracking, ads, promos and shop-demo only. Nothing the TV or you rely on.
+# Taken from the tested K-55XR50 (BRAVIA 5) list in examples/sony-bravia-ae2/debloat-k55xr50-eu.txt,
+# cut down to the packages with no visible job. Everything is DISABLED (pm disable-user), never uninstalled.
+#
+# Deliberately NOT in this list (kept on):
+#   com.google.android.apps.tv.launcherx     Google TV home screen  - switching this off is the brick risk
+#   com.google.android.tungsten.setupwraith  setup app              - the other brick/boot-loop risk
+#   com.sony.dtv.smartmediaapp               USB media player       - needed for calibration patterns on USB
+#   com.sony.dtv.calibrationmonitor          calibration support    - keep for calibrating
+#   com.sony.dtv.sensingfusionservice        blanked Display & Sound settings on another BRAVIA 5 when off
+#   com.google.android.katniss               Google Assistant / remote mic button
+#   com.sony.huey.dlna.module, com.sonyericsson.dlna   casting media to the TV from other devices
+#   com.sony.dtv.sonytab                     Sony tab on the Google TV home (only tested with that home off)
+#
+# BEFORE APPLYING
+#   1. Calibrate the TV first, with everything stock.
+#   2. Do the no-computer steps first: App Only Mode, favourites row, Settings > Apps, privacy toggles.
+#   3. Confirm the model: tools/tv.py --probe should report BRAVIA_AE2. If it says something else, stop.
+#   4. Put the TV on Wi-Fi (not Ethernet) for the session; "Debugging over Wi-Fi" turns itself off on Ethernet.
+#
+# APPLY:  TV_HOST=<tv ip> tools/disable.sh /path/to/sony-bravia5-conservative.txt
+# UNDO:   TV_HOST=<tv ip> tools/restore.sh /path/to/sony-bravia5-conservative.txt
+# AFTER:  turn Debugging over Wi-Fi / USB debugging off again in Developer options.
+# After a firmware update some may switch back on: tools/venv/bin/python -I tools/check.py <this file>
+#
+# Any line can be kept on by putting # in front of it.
+
+# tracking / data collection
+tv.samba.ssm                                   # Samba TV, reports what is on screen (ACR)
+tv.samba.ssm.ui                                # Samba TV's opt-in and settings screens
+com.qterics.da.product                         # Qterics device agent
+com.sony.dtv.da.service                        # Sony device agent
+com.sonyericsson.idd.agent                     # Sony usage data
+com.sony.dtv.usercontext                       # viewing context for recommendations
+com.google.android.feedback                    # Google feedback sender
+com.sony.dtv.sonybugreportsys                  # bug-report uploader
+com.sony.dtv.b2b.vendorprotocol                # broadcasts model/MAC/IP on the network (SDDP)
+
+# ads / promos
+com.sony.dtv.promos
+com.sony.dtv.sonyselect
+android.autoinstalls.config.sony.bravia        # stops partner apps installing themselves
+
+# shop demo mode
+com.sony.dtv.demosupport
+com.sony.dtv.demosystemsupport
+com.sony.dtv.multiscreendemo
